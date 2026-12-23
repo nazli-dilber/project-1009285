@@ -8,5 +8,11 @@ Tool: Claude
 -Tool: Claude
 -Prompt: help me prepare checkpoint 1.
 -what I used: database design and route list
-- What I used: Corrections for README.md and AI_Log.md
-- What I did: Fixed the files
+
+
+## 24.12.2026
+
+- Tool: Claude
+- prompt: I asked how to finish checkpoint 1 and upload it.
+- What I used: Claude gave me the first code, the database and route list, a sketch example, fixes and git commands.
+what I did: I typed the files, drew the sketch in Paint by looking at the example, and ran the commands.
