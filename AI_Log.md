@@ -16,3 +16,9 @@ Tool: Claude
 - prompt: I asked how to finish checkpoint 1 and upload it.
 - What I used: Claude gave me the first code, the database and route list, a sketch example, fixes and git commands.
 what I did: I typed the files, drew the sketch in Paint by looking at the example, and ran the commands.
+
+
+## 24.12.2026
+- TOOL: Claude
+- Prompt: How do I make the database tables?
+- What I used: Claude gave me the SQL code for the users, moods and entries tables and explained it.
