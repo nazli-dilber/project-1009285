@@ -24,3 +24,8 @@ what I did: I typed the files, drew the sketch in Paint by looking at the exampl
 - What I used: Claude gave me the SQL code for the users, moods and entries tables and explained it.
 
 - What I Changed / did: I typed the code, fixed the missing moods table with Claude's help and created the database.
+
+- TOOL: Claude 
+- Prompt: Explain HTML from the beginning.
+- What I used: Explanations, an example layout from another topic, checking my code.
+- What I used: I wrote layout.html myself
