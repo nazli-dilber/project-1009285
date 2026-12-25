@@ -36,3 +36,4 @@ what I did: I typed the files, drew the sketch in Paint by looking at the exampl
 - Prompt: How do I the register form?
 - What I used: What I used: explanations, a sample form from another topic, and a review of my code. VS Code recommendation.
 - What I did: I wrote register.html myself.
+-  Claude explained routes and render_template and checked my code. I wrote the register route.
