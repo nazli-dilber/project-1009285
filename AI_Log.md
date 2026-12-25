@@ -29,3 +29,10 @@ what I did: I typed the files, drew the sketch in Paint by looking at the exampl
 - Prompt: Explain HTML from the beginning.
 - What I used: Explanations, an example layout from another topic, checking my code.
 - What I used: I wrote layout.html myself
+
+
+## 25.12.2026
+- Tool: Claude
+- Prompt: How do I the register form?
+- What I used: What I used: explanations, a sample form from another topic, and a review of my code. VS Code recommendation.
+- What I did: I wrote register.html myself.
