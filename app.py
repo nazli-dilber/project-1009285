@@ -1,4 +1,6 @@
 from flask import Flask, render_template, request
+from werkzeug.security import generate_password_hash
+import sqlite3
 
 app = Flask(__name__)
 
@@ -20,6 +22,15 @@ def register():
 
         if password != confirmation:
             return "Passwords do not match."
+        password_hash = generate_password_hash(password)
+
+        db = sqlite3.connect("mood.db")
+        existing_user = db.execute("SELECT * FROM users WHERE username = ?", (username,)).fetchone()
+        if existing_user:
+            return "Username already exists."
+        db.execute("INSERT INTO users (username, hash) VALUES (?, ?)", (username, password_hash))
+        db.commit()
+        db.close()
 
         return "Hello " + username + "! You have successfully registered."
     return render_template("register.html")

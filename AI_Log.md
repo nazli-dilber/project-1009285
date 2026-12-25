@@ -39,3 +39,10 @@ what I did: I typed the files, drew the sketch in Paint by looking at the exampl
 -  Claude explained routes and render_template and checked my code. I wrote the register route.
 - Claude explained how to read the form and gave me the two lines. I added them and tested the page.
 - Claude showed me how to write the validation checks, explained how return works and helped fix the indentation.
+
+
+## 26.12.2026
+ Tool: Claude
+- Prompt: "Help me save new users." 
+- What I used: an example from another topic, help fixing errors, corrected indentation
+- What I did: I adapted the code to my app and tested it.
