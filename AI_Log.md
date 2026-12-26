@@ -46,3 +46,8 @@ what I did: I typed the files, drew the sketch in Paint by looking at the exampl
 - Prompt: "Help me save new users." 
 - What I used: an example from another topic, help fixing errors, corrected indentation
 - What I did: I adapted the code to my app and tested it.
+
+- Tool: Claude
+- Prompt: How do I write the login?
+- What I used: a login example, the password check, help with indentation. Some code came from an autocomplete suggestion.
+- What I did: I wrote login.html, adapted the login code and tested it.

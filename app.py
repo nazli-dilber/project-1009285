@@ -1,5 +1,5 @@
 from flask import Flask, render_template, request
-from werkzeug.security import generate_password_hash
+from werkzeug.security import generate_password_hash, check_password_hash
 import sqlite3
 
 app = Flask(__name__)
@@ -34,3 +34,25 @@ def register():
 
         return "Hello " + username + "! You have successfully registered."
     return render_template("register.html")
+
+
+@app.route("/login", methods=["GET", "POST"])
+def login():
+    if request.method == "POST":
+        username = request.form.get("username")
+        password = request.form.get("password")
+
+        if not username:
+            return "Username is required."
+        if not password:
+            return "Password is required."
+
+        db = sqlite3.connect("mood.db")
+        user = db.execute("SELECT * FROM users WHERE username = ?", (username,)).fetchone()
+        db.close()
+
+        if user is None or not check_password_hash(user[2], password):
+            return "Invalid username or password."
+
+        return "Hello " + username + "! You have successfully logged in."
+    return render_template("login.html")
