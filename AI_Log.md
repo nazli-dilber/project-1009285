@@ -51,3 +51,4 @@ what I did: I typed the files, drew the sketch in Paint by looking at the exampl
 - Prompt: How do I write the login?
 - What I used: a login example, the password check, help with indentation. Some code came from an autocomplete suggestion.
 - What I did: I wrote login.html, adapted the login code and tested it.
+- Claude explained session, redirect and the secret key, and helped me fix my code.

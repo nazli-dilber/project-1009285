@@ -1,9 +1,10 @@
-from flask import Flask, render_template, request
+from flask import Flask, render_template, request, session, redirect
 from werkzeug.security import generate_password_hash, check_password_hash
 import sqlite3
+import secrets
 
 app = Flask(__name__)
-
+app.secret_key = secrets.token_hex()
 @app.route("/")
 def index():
     return "Hello, Mood Journal!"
@@ -54,5 +55,6 @@ def login():
         if user is None or not check_password_hash(user[2], password):
             return "Invalid username or password."
 
-        return "Hello " + username + "! You have successfully logged in."
+        session["user_id"] = user[0]
+        return redirect("/")
     return render_template("login.html")
