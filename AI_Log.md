@@ -53,3 +53,7 @@ what I did: I typed the files, drew the sketch in Paint by looking at the exampl
 - What I did: I wrote login.html, adapted the login code and tested it.
 - Claude explained session, redirect and the secret key, and helped me fix my code.
 - Claude gave a logout example from another topic. I wrote my logout route.
+
+
+## 27.12.2026
+- Claude helped me fix add.html and gave me the date, note and button lines.

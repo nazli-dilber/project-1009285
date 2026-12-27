@@ -1,0 +1,19 @@
+{% extends "layout.html" %}
+
+{% block body %}
+<h1>Add Mood</h1>
+<form action="/add" method="post">
+<select name="mood_id">
+    <option value="1">Happy</option>
+    <option value="2">Sad</option>
+    <option value="3">Angry</option>
+    <option value="4">calm</option>
+    <option value="5">tired</option>
+</select>
+
+
+<input name="date" type="date">
+<input name="note" type="text" placeholder="Note">
+<button type="submit">Save</button>
+</form>
+{% endblock %}
