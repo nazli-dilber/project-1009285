@@ -65,3 +65,23 @@ def logout():
     session.clear()
     return redirect("/login")
     
+@app.route("/add", methods=["GET", "POST"])
+def add():
+    if "user_id" not in session:
+        return redirect("/login")
+
+    if request.method == "POST":
+        mood_id = request.form.get("mood_id")
+        date = request.form.get("date")
+        note = request.form.get("note")
+
+        if not mood_id or not date:
+            return "Mood_id and date are required."
+
+        db = sqlite3.connect("mood.db")
+        db.execute("INSERT INTO entries (user_id, mood_id, date, note) VALUES (?, ?, ?, ?)", (session["user_id"], mood_id, date, note))
+        db.commit()
+        db.close()
+
+        return redirect("/")
+    return render_template("add.html")

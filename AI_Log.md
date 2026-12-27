@@ -57,3 +57,8 @@ what I did: I typed the files, drew the sketch in Paint by looking at the exampl
 
 ## 27.12.2026
 - Claude helped me fix add.html and gave me the date, note and button lines.
+## 27.12.2026
+- Tool: Claude
+- Prompt: How do I add a mood entry?
+- What I used: help with add.html, the date, note and button lines, an example route from another topic, ready code for the /add route from an AI, help fixing errors
+- What I changed / did: I wrote add.html, fixed the table name and indentation and tested it
