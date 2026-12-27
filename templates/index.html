@@ -1,0 +1,19 @@
+{% extends "layout.html" %}
+
+{% block body %}
+<h1>My entries</h1>
+<table>
+    <tr>
+        <th>Date</th>
+        <th>Mood</th>
+        <th>Note</th>
+    </tr>
+    {% for entry in entries %}
+    <tr>
+        <td>{{ entry[0] }}</td>
+        <td>{{ entry[1] }}</td>
+        <td>{{ entry[2] }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

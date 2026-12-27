@@ -62,3 +62,4 @@ what I did: I typed the files, drew the sketch in Paint by looking at the exampl
 - Prompt: How do I add a mood entry?
 - What I used: help with add.html, the date, note and button lines, an example route from another topic, ready code for the /add route from an AI, help fixing errors
 - What I changed / did: I wrote add.html, fixed the table name and indentation and tested it
+- Claude gave me an example table loop, I wrote index.html. Claude also gave me the code that creates the database on the first run.

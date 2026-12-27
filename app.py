@@ -2,12 +2,25 @@ from flask import Flask, render_template, request, session, redirect
 from werkzeug.security import generate_password_hash, check_password_hash
 import sqlite3
 import secrets
+import os
 
 app = Flask(__name__)
 app.secret_key = secrets.token_hex()
+if not os.path.exists("mood.db"):
+    db = sqlite3.connect("mood.db")
+    with open("schema.sql") as file:
+        db.executescript(file.read())
+    db.close()
 @app.route("/")
 def index():
-    return "Hello, Mood Journal!"
+    if "user_id" not in session:
+        return redirect("/login")
+
+    db = sqlite3.connect("mood.db")
+    entries = db.execute("SELECT entries.date, moods.name, entries.note FROM entries JOIN moods ON entries.mood_id = moods.id WHERE entries.user_id = ?", (session["user_id"],)).fetchall()
+    db.close()
+
+    return render_template("index.html", entries=entries)
 
 @app.route("/register", methods=["GET", "POST"])
 def register():
@@ -85,3 +98,4 @@ def add():
 
         return redirect("/")
     return render_template("add.html")
+
