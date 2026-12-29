@@ -17,7 +17,7 @@ def index():
         return redirect("/login")
 
     db = sqlite3.connect("mood.db")
-    entries = db.execute("SELECT entries.date, moods.name, entries.note FROM entries JOIN moods ON entries.mood_id = moods.id WHERE entries.user_id = ?", (session["user_id"],)).fetchall()
+    entries = db.execute("SELECT entries.date, moods.name, entries.note, entries.id FROM entries JOIN moods ON entries.mood_id = moods.id WHERE entries.user_id = ?", (session["user_id"],)).fetchall()
     db.close()
 
     return render_template("index.html", entries=entries)
@@ -98,4 +98,21 @@ def add():
 
         return redirect("/")
     return render_template("add.html")
+
+
+@app.route("/delete", methods=["POST"])
+def delete():
+    if "user_id" not in session:
+        return redirect("/login")
+
+    entry_id = request.form.get("entry_id")
+    if not entry_id:
+        return "Entry ID is required."
+
+    db = sqlite3.connect("mood.db")
+    db.execute("DELETE FROM entries WHERE id = ? AND user_id = ?", (entry_id, session["user_id"]))
+    db.commit()
+    db.close()
+
+    return redirect("/")
 
