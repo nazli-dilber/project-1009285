@@ -81,3 +81,15 @@ what I did: I typed the files, drew the sketch in Paint by looking at the exampl
 - Prompt: How do I make weekly statistics?
 - What I used: an example GROUP BY query from another topic, help with the weekly filter, checking app.py and stats.html, explanation of GROUP BY and COUNT
 - What I changed / did: I wrote the /stats route and stats.html and tested them
+
+## 30.12.2026
+- Tool: Claude
+- Prompt: How do I write a selection sort?
+- What I used: a selection sort example from another topic, help fixing my code, explanation of each line
+- What I changed / did: I wrote sort_by_count in helpers.py, fixed it and connected it to the stats page
+
+## 30.12.2026
+- Tool: Claude
+- Prompt: How do I write a selection sort?
+- What I used: a selection sort example from another topic, help fixing my code and indentation, explanation of each line
+- What I changed / did: I wrote sort_by_count in helpers.py, connected it to the stats page and tested it
