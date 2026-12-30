@@ -11,7 +11,6 @@ Tool: Claude
 
 
 ## 24.12.2026
-
 - Tool: Claude
 - prompt: I asked how to finish checkpoint 1 and upload it.
 - What I used: Claude gave me the first code, the database and route list, a sketch example, fixes and git commands.
@@ -74,6 +73,11 @@ what I did: I typed the files, drew the sketch in Paint by looking at the exampl
 ## 30.12.2026 
 - Tool: Claude
 - Prompt: How to edit a record? 
-- Resources used: An example edit link and route from other topics; instructions on how to populate a form with existing values; selected lines for edit.html; identification of incorrect numbers; and the column order in the `SELECT query. Some code segments were generated using the auto-complete feature.
+- Resources used: An example edit link and route from other topics; instructions on how to populate a form with existing values; selected lines for edit.html; identification of incorrect numbers; and the column order in the SELECT query. Some code segments were generated using the auto-complete feature.
 - Changes/Actions taken: Added an "Edit" link, created the edit.html file, included the /edit route in app.py, resolved errors, and performed the necessary tests
 
+## 30.12.2026
+- Tool: Claude
+- Prompt: How do I make weekly statistics?
+- What I used: an example GROUP BY query from another topic, help with the weekly filter, checking app.py and stats.html, explanation of GROUP BY and COUNT
+- What I changed / did: I wrote the /stats route and stats.html and tested them

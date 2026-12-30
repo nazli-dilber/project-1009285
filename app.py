@@ -145,3 +145,15 @@ def edit(entry_id):
     
     db.close()
     return render_template("edit.html", entry=entry)
+
+
+@app.route("/stats")
+def stats():
+    if "user_id" not in session:
+        return redirect("/login")
+
+    db = sqlite3.connect("mood.db")
+    rows = db.execute("SELECT moods.name, COUNT(*) FROM entries JOIN moods ON entries.mood_id = moods.id WHERE entries.user_id = ? AND entries.date >= date('now', '-6 days') GROUP BY moods.name", (session["user_id"],)).fetchall()
+    db.close()
+
+    return render_template("stats.html", rows=rows)
