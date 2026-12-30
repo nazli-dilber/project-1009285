@@ -1,8 +1,8 @@
 ## 22.12.2026
 Tool: Claude
--prompt: Help me step by step with setup and the database schema.
--What I used: setup steps and commands, the first code of app.py, small file contents, README headings, help with errors
--What I changed / did: I created the files, typed the code, ran the commands and fixed the folder name
+- prompt: Help me step by step with setup and the database schema.
+- What I used: setup steps and commands, the first code of app.py, small file contents, README headings, help with errors
+- What I changed / did: I created the files, typed the code, ran the commands and fixed the folder name
 
 ## 23.12.2026
 -Tool: Claude
