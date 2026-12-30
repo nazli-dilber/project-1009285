@@ -93,3 +93,9 @@ what I did: I typed the files, drew the sketch in Paint by looking at the exampl
 - Prompt: How do I write a selection sort?
 - What I used: a selection sort example from another topic, help fixing my code and indentation, explanation of each line
 - What I changed / did: I wrote sort_by_count in helpers.py, connected it to the stats page and tested it
+
+## 30.12.2026
+- Tool: Claude
+- Prompt: How do I use login_required?
+- What I used: the login_required function (Flask docs pattern), explanation and help finding the places in app.py
+- What I changed / did: I added it to helpers.py and to my routes, removed the repeated checks and tested it

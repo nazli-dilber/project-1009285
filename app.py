@@ -3,7 +3,7 @@ from werkzeug.security import generate_password_hash, check_password_hash
 import sqlite3
 import secrets
 import os
-from helpers import sort_by_count
+from helpers import sort_by_count, login_required
 
 app = Flask(__name__)
 app.secret_key = secrets.token_hex()
@@ -13,10 +13,8 @@ if not os.path.exists("mood.db"):
         db.executescript(file.read())
     db.close()
 @app.route("/")
+@login_required
 def index():
-    if "user_id" not in session:
-        return redirect("/login")
-
     db = sqlite3.connect("mood.db")
     entries = db.execute("SELECT entries.date, moods.name, entries.note, entries.id FROM entries JOIN moods ON entries.mood_id = moods.id WHERE entries.user_id = ?", (session["user_id"],)).fetchall()
     db.close()
@@ -80,10 +78,8 @@ def logout():
     return redirect("/login")
     
 @app.route("/add", methods=["GET", "POST"])
+@login_required
 def add():
-    if "user_id" not in session:
-        return redirect("/login")
-
     if request.method == "POST":
         mood_id = request.form.get("mood_id")
         date = request.form.get("date")
@@ -102,10 +98,8 @@ def add():
 
 
 @app.route("/delete", methods=["POST"])
+@login_required
 def delete():
-    if "user_id" not in session:
-        return redirect("/login")
-
     entry_id = request.form.get("entry_id")
     if not entry_id:
         return "Entry ID is required."
@@ -119,10 +113,8 @@ def delete():
 
 
 @app.route("/edit/<int:entry_id>", methods=["GET", "POST"])
+@login_required
 def edit(entry_id):
-    if "user_id" not in session:
-        return redirect("/login")
-
     db = sqlite3.connect("mood.db")
     entry = db.execute("SELECT date, mood_id, note, id FROM entries WHERE id = ? AND user_id = ?", (entry_id, session["user_id"])).fetchone()
     if not entry:
@@ -149,10 +141,8 @@ def edit(entry_id):
 
 
 @app.route("/stats")
+@login_required
 def stats():
-    if "user_id" not in session:
-        return redirect("/login")
-
     db = sqlite3.connect("mood.db")
     rows = db.execute("SELECT moods.name, COUNT(*) FROM entries JOIN moods ON entries.mood_id = moods.id WHERE entries.user_id = ? AND entries.date >= date('now', '-6 days') GROUP BY moods.name", (session["user_id"],)).fetchall()
     db.close()

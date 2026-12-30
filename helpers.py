@@ -1,3 +1,17 @@
+from functools import wraps
+from flask import redirect, session
+
+
+# source: Flask docs, "View Decorators"
+def login_required(f):
+    @wraps(f)
+    def decorated_function(*args, **kwargs):
+        if session.get("user_id") is None:
+            return redirect("/login")
+        return f(*args, **kwargs)
+    return decorated_function
+
+
 # selection sort: puts the most frequent mood first
 def sort_by_count(rows):
     for i in range(len(rows)):
