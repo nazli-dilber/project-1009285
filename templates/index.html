@@ -7,6 +7,7 @@
         <th>Date</th>
         <th>Mood</th>
         <th>Note</th>
+        <th>Edit</th>
         <th>Delete</th>
     </tr>
     {% for entry in entries %}
@@ -14,6 +15,9 @@
         <td>{{ entry[0] }}</td>
         <td>{{ entry[1] }}</td>
         <td>{{ entry[2] }}</td>
+        <td>
+            <a href="/edit/{{ entry[3] }}">Edit</a>
+        </td>
         <td>
             <form action="/delete" method="post">
                 <input type="hidden" name="entry_id" value="{{ entry[3] }}">
@@ -24,3 +28,5 @@
     {% endfor %}
 </table>
 {% endblock %}
+
+       

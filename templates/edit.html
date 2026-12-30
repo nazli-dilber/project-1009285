@@ -1,0 +1,19 @@
+{% extends "layout.html" %}
+
+{% block body %}
+<h1>Edit Mood</h1>
+<form action="/edit/{{ entry[3] }}" method="post">
+<select name="mood_id">
+    <option value="1" {% if entry[1] == 1 %}selected{% endif %}>Happy</option>
+    <option value="2" {% if entry[1] == 2 %}selected{% endif %}>Sad</option>
+    <option value="3" {% if entry[1] == 3 %}selected{% endif %}>Angry</option>
+    <option value="4" {% if entry[1] == 4 %}selected{% endif %}>Calm</option>
+    <option value="5" {% if entry[1] == 5 %}selected{% endif %}>Tired</option>
+</select>
+
+
+<input name="date" type="date" value="{{ entry[0] }}">
+<input name="note" type="text" placeholder="Note" value="{{ entry[2] }}">
+<button type="submit">Update</button>
+</form>
+{% endblock %}

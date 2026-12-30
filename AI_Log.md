@@ -70,3 +70,10 @@ what I did: I typed the files, drew the sketch in Paint by looking at the exampl
 - Prompt: How do I delete an entry and add menu links? (in Turkish)
 - What I used: an example delete form and delete route from another topic, help fixing my HTML, explanation of the menu links
 - What I changed / did: I adapted the delete code to my app, added the links and tested it
+
+## 30.12.2026 
+- Tool: Claude
+- Prompt: How to edit a record? 
+- Resources used: An example edit link and route from other topics; instructions on how to populate a form with existing values; selected lines for edit.html; identification of incorrect numbers; and the column order in the `SELECT query. Some code segments were generated using the auto-complete feature.
+- Changes/Actions taken: Added an "Edit" link, created the edit.html file, included the /edit route in app.py, resolved errors, and performed the necessary tests
+

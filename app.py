@@ -116,3 +116,32 @@ def delete():
 
     return redirect("/")
 
+
+@app.route("/edit/<int:entry_id>", methods=["GET", "POST"])
+def edit(entry_id):
+    if "user_id" not in session:
+        return redirect("/login")
+
+    db = sqlite3.connect("mood.db")
+    entry = db.execute("SELECT date, mood_id, note, id FROM entries WHERE id = ? AND user_id = ?", (entry_id, session["user_id"])).fetchone()
+    if not entry:
+        db.close()
+        return "Entry not found."
+    
+    if request.method == "POST":
+        mood_id = request.form.get("mood_id")
+        date = request.form.get("date")
+        note = request.form.get("note")
+
+        if not mood_id or not date:
+            db.close()
+            return "Mood_id and date are required."
+
+        db.execute("UPDATE entries SET mood_id = ?, date = ?, note = ? WHERE id = ? AND user_id = ?", (mood_id, date, note, entry_id, session["user_id"]))
+        db.commit()
+        db.close()
+
+        return redirect("/")
+    
+    db.close()
+    return render_template("edit.html", entry=entry)
