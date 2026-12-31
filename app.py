@@ -1,25 +1,29 @@
 from flask import Flask, render_template, request, session, redirect
 from werkzeug.security import generate_password_hash, check_password_hash
-import sqlite3
 import secrets
 import os
-from helpers import sort_by_count, login_required
+from helpers import sort_by_count, login_required, get_db_connection
 
 app = Flask(__name__)
 app.secret_key = secrets.token_hex()
+
+# create the database on the first run
 if not os.path.exists("mood.db"):
-    db = sqlite3.connect("mood.db")
+    db = get_db_connection()
     with open("schema.sql") as file:
         db.executescript(file.read())
     db.close()
+
+
 @app.route("/")
 @login_required
 def index():
-    db = sqlite3.connect("mood.db")
+    db = get_db_connection()
     entries = db.execute("SELECT entries.date, moods.name, entries.note, entries.id FROM entries JOIN moods ON entries.mood_id = moods.id WHERE entries.user_id = ?", (session["user_id"],)).fetchall()
     db.close()
 
     return render_template("index.html", entries=entries)
+
 
 @app.route("/register", methods=["GET", "POST"])
 def register():
@@ -37,7 +41,7 @@ def register():
             return "Passwords do not match."
         password_hash = generate_password_hash(password)
 
-        db = sqlite3.connect("mood.db")
+        db = get_db_connection()
         existing_user = db.execute("SELECT * FROM users WHERE username = ?", (username,)).fetchone()
         if existing_user:
             return "Username already exists."
@@ -60,7 +64,7 @@ def login():
         if not password:
             return "Password is required."
 
-        db = sqlite3.connect("mood.db")
+        db = get_db_connection()
         user = db.execute("SELECT * FROM users WHERE username = ?", (username,)).fetchone()
         db.close()
 
@@ -76,7 +80,8 @@ def login():
 def logout():
     session.clear()
     return redirect("/login")
-    
+
+
 @app.route("/add", methods=["GET", "POST"])
 @login_required
 def add():
@@ -88,7 +93,7 @@ def add():
         if not mood_id or not date:
             return "Mood_id and date are required."
 
-        db = sqlite3.connect("mood.db")
+        db = get_db_connection()
         db.execute("INSERT INTO entries (user_id, mood_id, date, note) VALUES (?, ?, ?, ?)", (session["user_id"], mood_id, date, note))
         db.commit()
         db.close()
@@ -104,7 +109,7 @@ def delete():
     if not entry_id:
         return "Entry ID is required."
 
-    db = sqlite3.connect("mood.db")
+    db = get_db_connection()
     db.execute("DELETE FROM entries WHERE id = ? AND user_id = ?", (entry_id, session["user_id"]))
     db.commit()
     db.close()
@@ -115,12 +120,12 @@ def delete():
 @app.route("/edit/<int:entry_id>", methods=["GET", "POST"])
 @login_required
 def edit(entry_id):
-    db = sqlite3.connect("mood.db")
+    db = get_db_connection()
     entry = db.execute("SELECT date, mood_id, note, id FROM entries WHERE id = ? AND user_id = ?", (entry_id, session["user_id"])).fetchone()
     if not entry:
         db.close()
         return "Entry not found."
-    
+
     if request.method == "POST":
         mood_id = request.form.get("mood_id")
         date = request.form.get("date")
@@ -135,7 +140,7 @@ def edit(entry_id):
         db.close()
 
         return redirect("/")
-    
+
     db.close()
     return render_template("edit.html", entry=entry)
 
@@ -143,7 +148,7 @@ def edit(entry_id):
 @app.route("/stats")
 @login_required
 def stats():
-    db = sqlite3.connect("mood.db")
+    db = get_db_connection()
     rows = db.execute("SELECT moods.name, COUNT(*) FROM entries JOIN moods ON entries.mood_id = moods.id WHERE entries.user_id = ? AND entries.date >= date('now', '-6 days') GROUP BY moods.name", (session["user_id"],)).fetchall()
     db.close()
     rows = sort_by_count(rows)

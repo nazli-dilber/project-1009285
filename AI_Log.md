@@ -99,3 +99,9 @@ what I did: I typed the files, drew the sketch in Paint by looking at the exampl
 - Prompt: How do I use login_required?
 - What I used: the login_required function (Flask docs pattern), explanation and help finding the places in app.py
 - What I changed / did: I added it to helpers.py and to my routes, removed the repeated checks and tested it
+
+## 30.12.2026
+- Tool: Claude
+- Prompt: How can I secure pages and add helper functions?
+- Resources/Support: Used the login_required code provided by Claude (based on the Flask documentation model); received assistance in writing the get_db_connection function and troubleshooting errors. When the code became redundant/repetitive, Claude rewrote the entire app.py file in a clean, organized way (since I couldn't locate some of my own errors and had accidentally deleted parts of the code, Claude reconstructed it by combining the code I had previously shared).
+- Actions / Changes: Added the decorator and the helper function to my files; subsequently tested the pages to ensure they were functioning correctly.

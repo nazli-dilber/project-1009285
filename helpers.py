@@ -1,3 +1,4 @@
+import sqlite3
 from functools import wraps
 from flask import redirect, session
 
@@ -21,3 +22,9 @@ def sort_by_count(rows):
                 best = j
         rows[i], rows[best] = rows[best], rows[i]
     return rows
+
+
+# opens a connection to the database
+def get_db_connection():
+    conn = sqlite3.connect("mood.db")
+    return conn
