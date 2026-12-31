@@ -112,3 +112,10 @@ what I did: I typed the files, drew the sketch in Paint by looking at the exampl
 - Prompt: How do I write and connect a mood validation function?
 - What I used: feedback on my is_valid_mood function, explanation of why to check the mood name instead of mood_id, and the exact lines to connect it to /add and /edit
 - What I changed / did: I fixed the capitalization in valid_moods inside helpers.py, imported is_valid_mood in app.py, added the SELECT name check and db.close() to both /add and /edit routes, and tested it
+
+
+## 01.01.2027
+- Tool: Claude, Gemini
+- Prompt: How do I style my website? 
+- What I used: Claude gave me the viewport and stylesheet lines and a CSS example with a list of selectors and properties. Gemini helped me find colors and color codes and explained how CSS works.
+- What I changed / did: I wrote styles.css by looking at Claude's examples, chose the colors and tested it
