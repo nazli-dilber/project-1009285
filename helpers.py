@@ -28,3 +28,7 @@ def sort_by_count(rows):
 def get_db_connection():
     conn = sqlite3.connect("mood.db")
     return conn
+
+def is_valid_mood(mood):
+    valid_moods = ["Happy", "Sad", "Angry", "Tired", "Calm"]
+    return mood in valid_moods

@@ -2,7 +2,7 @@ from flask import Flask, render_template, request, session, redirect
 from werkzeug.security import generate_password_hash, check_password_hash
 import secrets
 import os
-from helpers import sort_by_count, login_required, get_db_connection
+from helpers import sort_by_count, login_required, get_db_connection, is_valid_mood
 
 app = Flask(__name__)
 app.secret_key = secrets.token_hex()
@@ -94,6 +94,10 @@ def add():
             return "Mood_id and date are required."
 
         db = get_db_connection()
+        mood_row = db.execute("SELECT name FROM moods WHERE id = ?", (mood_id,)).fetchone()
+        if not mood_row or not is_valid_mood(mood_row[0]):
+            db.close()
+            return "Invalid mood_id."
         db.execute("INSERT INTO entries (user_id, mood_id, date, note) VALUES (?, ?, ?, ?)", (session["user_id"], mood_id, date, note))
         db.commit()
         db.close()
@@ -134,6 +138,11 @@ def edit(entry_id):
         if not mood_id or not date:
             db.close()
             return "Mood_id and date are required."
+
+        mood_row = db.execute("SELECT name FROM moods WHERE id = ?", (mood_id,)).fetchone()
+        if not mood_row or not is_valid_mood(mood_row[0]):
+            db.close()
+            return "Invalid mood_id."
 
         db.execute("UPDATE entries SET mood_id = ?, date = ?, note = ? WHERE id = ? AND user_id = ?", (mood_id, date, note, entry_id, session["user_id"]))
         db.commit()
