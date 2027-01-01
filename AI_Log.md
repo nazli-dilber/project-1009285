@@ -125,3 +125,10 @@ what I did: I typed the files, drew the sketch in Paint by looking at the exampl
 - Prompt: How do I ask for confirmation before deleting?
 - What I used: an example confirm script from another topic, help placing the script tag, explanation of the "block defined twice" error
 - What I changed / did: I wrote script.js, added the delete-form class in index.html, found and deleted the duplicated code in layout.html with Claude's help and tested it
+
+
+## 01.01.2027
+- Tool: Claude
+- Prompt: Help me write the README .
+- What I used: translation and corrections. For the algorithm part, Claude explained it first, then translated my explanation and filled in the missing parts.
+- What I changed / did: I answered the questions, explained the files and the algorithm in my own words and added the text to README.md
