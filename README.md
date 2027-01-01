@@ -51,3 +51,8 @@ Nazli Dilber Alevli - 1009285
 - AI_Log.md: how I used AI.
 - README.md: explains the project.
 - sketch.png: the first sketch of the pages.
+
+
+
+## Algorithm
+- I used selection sort in helpers.py. It sorts the weekly moods from the most frequent to the least frequent. It finds the biggest count and puts it first, then does the same with the rest.
