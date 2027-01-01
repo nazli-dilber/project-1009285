@@ -19,7 +19,7 @@
             <a href="/edit/{{ entry[3] }}">Edit</a>
         </td>
         <td>
-            <form action="/delete" method="post">
+            <form action="/delete" method="post" class="delete-form">
                 <input type="hidden" name="entry_id" value="{{ entry[3] }}">
                 <input type="submit" value="Delete">
             </form>

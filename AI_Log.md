@@ -119,3 +119,9 @@ what I did: I typed the files, drew the sketch in Paint by looking at the exampl
 - Prompt: How do I style my website? 
 - What I used: Claude gave me the viewport and stylesheet lines and a CSS example with a list of selectors and properties. Gemini helped me find colors and color codes and explained how CSS works.
 - What I changed / did: I wrote styles.css by looking at Claude's examples, chose the colors and tested it
+
+## 01.01.2027
+- Tool: Claude
+- Prompt: How do I ask for confirmation before deleting?
+- What I used: an example confirm script from another topic, help placing the script tag, explanation of the "block defined twice" error
+- What I changed / did: I wrote script.js, added the delete-form class in index.html, found and deleted the duplicated code in layout.html with Claude's help and tested it
