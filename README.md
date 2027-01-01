@@ -56,3 +56,7 @@ Nazli Dilber Alevli - 1009285
 
 ## Algorithm
 - I used selection sort in helpers.py. It sorts the weekly moods from the most frequent to the least frequent. It finds the biggest count and puts it first, then does the same with the rest.
+
+
+## Demo video
+https://youtu.be/GUyJoUm9GlQ
