@@ -1,14 +1,14 @@
 body {
     font-family: Arial, sans-serif;
     margin: 20px;
-    background-color: aliceblue;
-    color: darkslategray;
+    background-color:#A3B18A;   
+    color: #2F3514;
 }
    
 
 nav a {
     text-decoration: none;
-    color: royalblue;
+    color:#2F3514; 
     margin-right: 12px;
     font-weight: bold;
 }
@@ -17,7 +17,7 @@ nav a {
 th, td {
     padding: 8px 10px;
     border: 1px solid gray;
-    background-color: white;
+    background-color:#C5CFA8;
 }
 
 
@@ -30,12 +30,16 @@ input, select {
 
 button, input[type="submit"] {
     padding: 8px 14px;
-    background-color: midnightblue;
-    color: white;
+    background-color: goldenrod;
+    color: #2F3514;
     border: none;
     border-radius: 5px;
     cursor: pointer;
     margin: 6px 0;
+}
+td a {
+    color: #2F3514;
+    text-decoration: none;
 }
 
 

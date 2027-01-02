@@ -132,3 +132,10 @@ what I did: I typed the files, drew the sketch in Paint by looking at the exampl
 - Prompt: Help me write the README .
 - What I used: translation and corrections. For the algorithm part, Claude explained it first, then translated my explanation and filled in the missing parts.
 - What I changed / did: I answered the questions, explained the files and the algorithm in my own words and added the text to README.md
+
+
+## 02.01.2027
+- Tool: Claude
+- Prompt: How do I change the colors to moss green and gold? 
+- What I used: color suggestions and which CSS parts to change
+- What I changed / did: I changed styles.css and tested it
