@@ -59,4 +59,8 @@ Nazli Dilber Alevli - 1009285
 
 
 ## Demo video
-https://youtu.be/GUyJoUm9GlQ
+https://youtu.be/BW0J-o1KvPQ
+
+## How to run
+pip install -r requirements.txt
+flask run
