@@ -12,7 +12,7 @@ Nazli Dilber Alevli - 1009285
 - /login: log in
 - /logout: log out
 - /add: add a new mood entry
-- /edit: change an entry 
+- `/edit/<id>`: change an entry 
 - /delete: delete an entry 
 - /stats: weekly mood statistics
 
@@ -62,5 +62,7 @@ Nazli Dilber Alevli - 1009285
 https://youtu.be/BW0J-o1KvPQ
 
 ## How to run
+```
 pip install -r requirements.txt
 flask run
+```
